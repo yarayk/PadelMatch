@@ -1,0 +1,15 @@
+<ScreenTitle Text="Подтверждение" />
+<h2>@(Owner ? "Отменить игру?" : "Отменить участие?")</h2>
+<article>@Nav.Selected.Club.Name · @Nav.Selected.Day · @Nav.Selected.Time</article>
+<button class="primary" @onclick="() => Nav.Back()">@(Owner ? "Оставить игру" : "Остаться в игре")</button>
+<button class="red" @onclick="Cancel">Да, отменить</button>
+<p class="red">@error</p>
+@code {
+    private bool Owner => Nav.Selected.Organizer == User.Me;
+    private string? error;
+    private void Cancel()
+    {
+        error = Games.Cancel(Nav.Selected);
+        if (error == null) Nav.Tab(Screen.Mine);
+    }
+}

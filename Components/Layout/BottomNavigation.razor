@@ -1,0 +1,25 @@
+<nav aria-label="Навигация">
+    @foreach (var item in items)
+    {
+        var active = Nav.Current == item.Page || (item.Page == Screen.Mine && Nav.Current == Screen.History);
+        <button class="@(item.Page == Screen.Create ? "plus" : active ? "lime" : "")"
+                aria-label="@item.Title" aria-current="@(active ? "page" : null)" @onclick="() => Navigate(item.Page)">
+            <AppIcon Name="@item.Icon" />
+            @if (item.Page != Screen.Create) { @item.Title }
+        </button>
+    }
+</nav>
+
+@code {
+    private readonly (Screen Page, string Icon, string Title)[] items =
+    [
+        (Screen.Home, "home", "Главная"), (Screen.Search, "search", "Поиск"),
+        (Screen.Create, "plus", "Создать игру"), (Screen.Mine, "calendar", "Мои игры"),
+        (Screen.Profile, "profile", "Профиль")
+    ];
+    private void Navigate(Screen page)
+    {
+        if (page == Screen.Create) Nav.Go(page);
+        else Nav.Tab(page);
+    }
+}

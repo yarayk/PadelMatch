@@ -1,0 +1,11 @@
+<ScreenTitle Text="Уведомления" />
+@{ var available = Games.Search().Where(m => Games.JoinError(m) == null).Take(2).ToList(); }
+@if (available.Count == 0) { <p>Новых уведомлений нет</p> }
+@foreach (var game in available)
+{
+    <button class="notice" @onclick="() => Nav.Open(game)">
+        Открыта запись
+        <p>@game.Club.Name · @game.Day · @game.Time</p>
+        <span class="lime">Посмотреть игру →</span>
+    </button>
+}

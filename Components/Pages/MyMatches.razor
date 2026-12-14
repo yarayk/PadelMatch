@@ -1,0 +1,31 @@
+<ScreenTitle Text="Мои игры" />
+<div class="pair tabs">
+    <button class="@(!history ? "primary" : "")" @onclick="() => SelectTab(false)">Предстоящие</button>
+    <button class="@(history ? "primary" : "")" @onclick="() => SelectTab(true)">Завершённые</button>
+</div>
+@{ var matches = (history ? Games.History : Games.Upcoming).ToList(); }
+@if (matches.Count == 0)
+{
+    <EmptyState OnClick="() => Nav.Go(Screen.Search)" />
+}
+@foreach (var game in matches)
+{
+    @if (history)
+    {
+        <article>
+            <small>@game.Date</small>
+            <h2>@game.Club.Name</h2>
+            @if (game.Result is { } result)
+            {
+                <aside><span class="@(result.Won ? "lime" : "red")">@(result.Won ? "Победа" : "Поражение")</span>@result.Score</aside>
+            }
+            else { <small>Результат не указан</small> }
+        </article>
+    }
+    else { <MatchCard Game="game" /> }
+}
+@code {
+    private bool history;
+    private void SelectTab(bool value) => history = value;
+    protected override void OnInitialized() => history = Nav.Current == Screen.History;
+}

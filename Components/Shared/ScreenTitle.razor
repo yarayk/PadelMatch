@@ -1,0 +1,5 @@
+<header class="title">
+    <button aria-label="Назад" @onclick="() => Nav.Back()"><AppIcon Name="back" /></button>
+    <h1>@Text</h1>
+</header>
+@code { [Parameter] public string Text { get; set; } = ""; }

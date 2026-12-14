@@ -1,0 +1,7 @@
+<section class="center">
+    <div class="avatar"><AppIcon Name="check" /></div>
+    <h1>@(Nav.Selected.Organizer == User.Me ? "Игра создана" : "Вы в игре!")</h1>
+    <article>@Nav.Selected.Club.Name · @Nav.Selected.Day · @Nav.Selected.Time</article>
+</section>
+<button class="primary" @onclick="() => Nav.Tab(Screen.Mine)">Мои игры</button>
+<button @onclick="() => Nav.Tab(Screen.Home)">На главную</button>

@@ -1,0 +1,24 @@
+@implements IDisposable
+
+<main @key="Nav.Current">
+    @switch (Nav.Current)
+    {
+        case Screen.Home: <Home /> break;
+        case Screen.Search: <Search /> break;
+        case Screen.Create: <CreateMatch /> break;
+        case Screen.Mine:
+        case Screen.History: <MyMatches /> break;
+        case Screen.Profile: <Profile /> break;
+        case Screen.Notifications: <Notifications /> break;
+        case Screen.Details: <MatchDetails /> break;
+        case Screen.Success: <Success /> break;
+        case Screen.Confirm: <ConfirmationDialog /> break;
+    }
+</main>
+<BottomNavigation />
+
+@code {
+    protected override void OnInitialized() => Nav.Changed += Refresh;
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+    public void Dispose() => Nav.Changed -= Refresh;
+}

@@ -1,0 +1,37 @@
+<ScreenTitle Text="Карточка игры" />
+<FeaturedMatchCard Game="Game" />
+<article>
+    <aside><small>Дата</small>@Game.Date</aside>
+    <aside><small>Уровень</small>@Game.Level</aside>
+    <aside><small>Формат</small>2 на 2</aside>
+    <aside><small>С игрока</small>@Game.Cost</aside>
+</article>
+<aside><h2>Состав</h2><small>@Game.Players.Count из @Match.Capacity</small></aside>
+<div class="roster">
+    @for (int i = 0; i < Match.Capacity; i++)
+    {
+        <PlayerAvatar Player="Game.Players.ElementAtOrDefault(i)" />
+    }
+</div>
+@if (Games.Joined(Game))
+{
+    <button class="red" @onclick="() => Nav.Go(Screen.Confirm)">@(Game.Organizer == User.Me ? "Отменить игру" : "Отменить участие")</button>
+}
+else if ((error ?? Games.JoinError(Game)) is string problem)
+{
+    <p class="red">@problem</p>
+    <button class="primary" @onclick="() => Nav.Tab(Screen.Mine)">Мои игры</button>
+}
+else
+{
+    <button class="primary" @onclick="Join">Присоединиться</button>
+}
+@code {
+    private Match Game => Nav.Selected;
+    private string? error;
+    private void Join()
+    {
+        error = Games.Join(Game);
+        if (error == null) Nav.Go(Screen.Success);
+    }
+}

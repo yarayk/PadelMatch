@@ -1,0 +1,43 @@
+<ScreenTitle Text="Новая игра" />
+<p>90 минут / 2 на 2</p>
+<label>Клуб
+    <select @bind="clubName" @bind:after="UpdatePrice">
+        <option value="">Выберите клуб</option>
+        @foreach (var club in Games.Clubs) { <option value="@club.Name">@club.Name</option> }
+    </select>
+</label>
+<div class="pair fields">
+    <label>Дата<input type="date" @bind="date" @bind:after="ClearError" /></label>
+    <label>Начало игры<input type="time" @bind="time" @bind:after="ClearError" /></label>
+</div>
+<label>Уровень
+    <select @bind="level">
+        @foreach (var item in Enum.GetValues<PlayerLevel>()) { <option value="@item">@item</option> }
+    </select>
+</label>
+<label>Стоимость с игрока, ₽
+    <input inputmode="numeric" placeholder="Укажите сумму" @bind="price" @bind:event="oninput" @bind:after="ClearError" />
+</label>
+@if (error != null) { <p class="red" role="alert">@error</p> }
+<button class="primary" @onclick="Create">Создать игру</button>
+
+@code {
+    private string clubName = "", price = "";
+    private Club? Selected => Games.Clubs.FirstOrDefault(c => c.Name == clubName);
+    private DateOnly? date = DateOnly.FromDateTime(DateTime.Today.AddDays(1));
+    private TimeOnly? time;
+    private PlayerLevel level = PlayerLevel.Средний;
+    private string? error;
+    private void ClearError() => error = null;
+    private void UpdatePrice()
+    {
+        price = Selected?.Price.ToString() ?? "";
+        ClearError();
+    }
+
+    private void Create()
+    {
+        error = Games.Create(new(Selected, date, time, level, price), out var match);
+        if (match != null) Nav.Open(match, Screen.Success);
+    }
+}

@@ -1,0 +1,22 @@
+@{
+    var open = Games.Search().Where(m => m.Free > 0 || Games.Joined(m)).ToList();
+    var first = open.FirstOrDefault();
+}
+<header>
+    <div><h1 class="logo">PadelMatch</h1><small>@User.City</small></div>
+    <button aria-label="Уведомления" @onclick="() => Nav.Go(Screen.Notifications)"><AppIcon Name="bell" /></button>
+</header>
+@if (first != null)
+{
+    <FeaturedMatchCard Game="first" Action />
+    var others = open.Skip(1).Take(2).ToList();
+    <aside>
+        <h2>@(others.All(m => m.Start.Date == DateTime.Today) && others.Count > 0 ? "Ещё сегодня" : "Ближайшие игры")</h2>
+        <button class="lime" @onclick="() => Nav.Go(Screen.Search)">Все игры</button>
+    </aside>
+    @foreach (var game in others) { <MatchCard Game="game" /> }
+}
+else
+{
+    <EmptyState OnClick="() => Nav.Go(Screen.Search)" />
+}

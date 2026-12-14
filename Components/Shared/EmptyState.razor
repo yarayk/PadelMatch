@@ -1,0 +1,11 @@
+<section class="center">
+    <h2>@Title</h2>
+    <p>@Hint</p>
+    <button class="primary" @onclick="OnClick">@Label</button>
+</section>
+@code {
+    [Parameter] public string Title { get; set; } = "Пока нет игр";
+    [Parameter] public string Hint { get; set; } = "Найдите матч или создайте свой.";
+    [Parameter] public string Label { get; set; } = "Найти игру";
+    [Parameter] public EventCallback OnClick { get; set; }
+}

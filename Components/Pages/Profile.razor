@@ -1,0 +1,15 @@
+<ScreenTitle Text="Профиль" />
+<div class="identity">
+    <div class="avatar">@User.Me.Initials</div>
+    <h2>@User.Me.FirstName @User.Me.LastName</h2>
+    <p>@User.City · @User.Level уровень</p>
+</div>
+<article><aside><small>Любимый клуб</small>@User.Favorite.Name</aside></article>
+@{ var games = Games.History.ToList(); }
+<article>
+    <h2>Статистика</h2>
+    <aside><small>Игры</small>@games.Count</aside>
+    <aside><small>Победы</small>@games.Count(m => m.Result?.Won == true)</aside>
+    <aside><small>Поражения</small>@games.Count(m => m.Result?.Won == false)</aside>
+</article>
+<button class="primary" @onclick="() => Nav.Go(Screen.History)">История матчей</button>

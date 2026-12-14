@@ -1,0 +1,30 @@
+<ScreenTitle Text="Найти игру" />
+<p>@User.City / Ближайшие дни</p>
+<aside><h2>Фильтры</h2>
+    @if (Nav.Budget || Nav.Level != null) { <button class="lime" @onclick="Reset">Сбросить</button> }
+</aside>
+<div class="pair">
+    <button class="@(Nav.Budget ? "primary" : "")" @onclick="TogglePrice">До 1 000 ₽</button>
+    <button class="@(Nav.Level == PlayerLevel.Средний ? "primary" : "")" @onclick="() => Toggle(PlayerLevel.Средний)">Средний уровень</button>
+</div>
+<div class="pair">
+    @foreach (var level in new[] { PlayerLevel.Начальный, PlayerLevel.Продвинутый })
+    {
+        <button class="@(Nav.Level == level ? "primary" : "")" @onclick="() => Toggle(level)">@level</button>
+    }
+</div>
+@{ var matches = Games.Search(Nav.Budget, Nav.Level).ToList(); }
+@if (matches.Count == 0)
+{
+    <EmptyState Title="Игр не найдено" Hint="Попробуйте изменить цену или уровень." Label="Сбросить фильтры" OnClick="Reset" />
+}
+else
+{
+    <h2>Ближайшие игры</h2>
+    @foreach (var game in matches) { <MatchCard Game="game" /> }
+}
+@code {
+    private void TogglePrice() => Nav.Budget = !Nav.Budget;
+    private void Toggle(PlayerLevel level) => Nav.Level = Nav.Level == level ? null : level;
+    private void Reset() { Nav.Budget = false; Nav.Level = null; }
+}

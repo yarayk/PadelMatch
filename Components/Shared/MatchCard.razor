@@ -1,0 +1,9 @@
+<button class="match" @onclick="() => Nav.Open(Game)">
+    <strong>@Game.Time</strong><span class="club">@Game.Club.Name</span>
+    <small>@Game.Day</small><small>@Game.Level · @Game.Cost</small>
+    <span class="dots" aria-hidden="true">
+        @for (int i = 0; i < Match.Capacity; i++) { <i class="@(i < Game.Players.Count ? "taken" : "")"></i> }
+    </span>
+    <span>@(Game.Organizer == User.Me ? "Вы организатор" : Games.Joined(Game) ? "Вы в составе" : Game.Places)</span>
+</button>
+@code { [Parameter, EditorRequired] public Match Game { get; set; } = null!; }

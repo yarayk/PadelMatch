@@ -1,0 +1,5 @@
+<div>
+    <div class="avatar @(Player == null ? "vacant" : "")">@(Player?.Initials ?? "–")</div>
+    <small>@(Player == null ? "Свободно" : Player == User.Me ? "Вы" : Player.FirstName)</small>
+</div>
+@code { [Parameter] public Player? Player { get; set; } }

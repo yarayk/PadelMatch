@@ -1,0 +1,15 @@
+<button class="hero" disabled="@(!Action)" @onclick="() => Nav.Open(Game)">
+    <img src="images/racket.svg" alt="" />
+    <small>@Game.Day.ToUpperInvariant() / @Match.Minutes МИН</small>
+    <strong>@Game.Time</strong>
+    <span class="club">@Game.Club.Name</span>
+    <span class="info">@Game.Level уровень<br />@Game.Cost с игрока</span>
+    @if (Action)
+    {
+        <span class="cta">@(Games.Joined(Game) ? "Вы в составе" : Game.Free == 1 ? "Занять последнее место" : "Посмотреть игру") <AppIcon Name="arrow" /></span>
+    }
+</button>
+@code {
+    [Parameter, EditorRequired] public Match Game { get; set; } = null!;
+    [Parameter] public bool Action { get; set; }
+}
